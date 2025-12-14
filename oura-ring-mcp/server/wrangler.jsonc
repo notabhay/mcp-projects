@@ -1,0 +1,53 @@
+/**
+ * Wrangler configuration for deploying this MCP server to Cloudflare Workers.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "oura-ring-mcp",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-10",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	/**
+   * Secrets (do NOT commit):
+   * - OURA_CLIENT_ID
+   * - OURA_CLIENT_SECRET
+   * - COOKIE_ENCRYPTION_KEY
+   *
+   * Commands:
+   * npx wrangler secret put OURA_CLIENT_ID
+   * npx wrangler secret put OURA_CLIENT_SECRET
+   * npx wrangler secret put COOKIE_ENCRYPTION_KEY
+   */
+	"migrations": [
+		{
+			"new_sqlite_classes": [
+				"OuraMCP"
+			],
+			"tag": "v1"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "OuraMCP",
+				"name": "MCP_OBJECT"
+			}
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "OAUTH_KV",
+			"id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID",
+			"preview_id": "REPLACE_WITH_YOUR_KV_PREVIEW_ID"
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	"dev": {
+		"port": 8788
+	}
+}

@@ -1,0 +1,27 @@
+{
+  "name": "oura-ring-mcp-server",
+  "version": "0.1.0",
+  "description": "An MCP server on Cloudflare Workers that provides read-only access to Oura Ring data via Oura OAuth + Oura API v2.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "cf-typegen": "wrangler types",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^0.1.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "agents": "^0.2.29",
+    "hono": "^4.10.7",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251202.0",
+    "prettier": "^3.7.4",
+    "typescript": "5.9.3",
+    "wrangler": "^4.52.1"
+  }
+}
